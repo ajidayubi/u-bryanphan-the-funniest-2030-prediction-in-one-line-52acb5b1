@@ -10,6 +10,8 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate: one UTF-8 line of 1 to 160 characters.
+    assert 1 <= len(ENTRY) <= 160
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
